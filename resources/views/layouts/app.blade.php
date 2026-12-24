@@ -16,6 +16,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap"
         rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}" style="width: 32px; height: 32px; border-radius: 50%;">
+
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -27,7 +30,7 @@
         <main class="lg:pl-72">
             <div class="mx-auto max-w-[1600px] px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
                 @isset($header)
-                    <div class="mb-7">{{ $header }}</div>
+                <div class="mb-7">{{ $header }}</div>
                 @endisset
                 {{ $slot }}
             </div>

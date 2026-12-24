@@ -1,50 +1,48 @@
 @php
-    $navigation = [
-        [
-            'label' => 'Home',
-            'route' => 'home',
-            'fallback' => url('/'),
-        ],
-        [
-            'label' => 'About',
-            'route' => 'about',
-            'fallback' => '#about',
-        ],
-        [
-            'label' => 'Activities',
-            'route' => 'activities',
-            'fallback' => '#activities',
-        ],
-        [
-            'label' => 'Events',
-            'route' => 'events',
-            'fallback' => '#events',
-        ],
-        [
-            'label' => 'Gallery',
-            'route' => 'gallery',
-            'fallback' => '#gallery',
-        ],
-        [
-            'label' => 'contact',
-            'route' => 'contact',
-            'fallback' => 'contact',
-        ],
-    ];
+$navigation = [
+[
+'label' => 'Home',
+'route' => 'home',
+'fallback' => url('/'),
+],
+[
+'label' => 'About',
+'route' => 'about',
+'fallback' => '#about',
+],
+[
+'label' => 'Activities',
+'route' => 'activities',
+'fallback' => '#activities',
+],
+[
+'label' => 'Events',
+'route' => 'events',
+'fallback' => '#events',
+],
+[
+'label' => 'Gallery',
+'route' => 'gallery',
+'fallback' => '#gallery',
+],
+[
+'label' => 'Contact',
+'route' => 'contact',
+'fallback' => '#contact',
+],
+];
 
-    $currentRoute = Route::currentRouteName();
+$currentRoute = Route::currentRouteName();
 
-    $loginUrl = Route::has('login') ? route('login') : '#';
+$loginUrl = Route::has('login') ? route('login') : '#';
 
-    $registerUrl = Route::has('register') ? route('register') : '#';
+$registerUrl = Route::has('register') ? route('register') : '#';
 @endphp
 
 
 <header id="team0001-header" x-data="team0001Header()" x-init="init()" @keydown.escape.window="closeMenu()"
     class="team0001-header">
     <div class="team0001-container">
-
-        {{-- ================= HEADER BAR ================= --}}
         <div class="team0001-bar" :class="{ 'is-scrolled': scrolled }">
 
             {{-- LOGO / BRAND --}}
@@ -62,28 +60,26 @@
             </a>
 
 
-            {{-- ================= DESKTOP NAV ================= --}}
             <nav class="team0001-desktop-nav" aria-label="Primary navigation">
                 @foreach ($navigation as $item)
-                    @php
-                        $routeExists = Route::has($item['route']);
+                @php
+                $routeExists = Route::has($item['route']);
 
-                        $href = $routeExists ? route($item['route']) : $item['fallback'];
+                $href = $routeExists ? route($item['route']) : $item['fallback'];
 
-                        $isActive =
-                            $routeExists &&
-                            ($currentRoute === $item['route'] || request()->routeIs($item['route'] . '.*'));
-                    @endphp
+                $isActive =
+                $routeExists &&
+                ($currentRoute === $item['route'] || request()->routeIs($item['route'] . '.*'));
+                @endphp
 
-                    <a href="{{ $href }}" class="{{ $isActive ? 'active' : '' }}"
-                        @if ($isActive) aria-current="page" @endif>
-                        {{ $item['label'] }}
-                    </a>
+                <a href="{{ $href }}" class="{{ $isActive ? 'active' : '' }}"
+                    @if ($isActive) aria-current="page" @endif>
+                    {{ $item['label'] }}
+                </a>
                 @endforeach
             </nav>
 
 
-            {{-- ================= DESKTOP ACTIONS ================= --}}
             <div class="team0001-actions">
 
                 <div class="team0001-language">
@@ -101,17 +97,16 @@
                 </div>
 
                 <a href="{{ $loginUrl }}" class="team0001-login">
-                    {{ __('common.login') }}
+                    {{ __('header.login') }}
                 </a>
 
                 <a href="{{ $registerUrl }}" class="team0001-join">
-                    {{ __('common.join_team') }}
+                    {{ __('header.join_team') }}
                 </a>
 
             </div>
 
 
-            {{-- ================= MOBILE BUTTON ================= --}}
             <button type="button" class="team0001-mobile-button" @click.stop="toggleMenu()" :aria-expanded="mobileOpen"
                 aria-controls="team0001-mobile-menu" aria-label="Open navigation menu">
                 <span :class="{ 'open': mobileOpen }"></span>
@@ -122,32 +117,31 @@
         </div>
 
 
-        {{-- ================= MOBILE MENU ================= --}}
         <div id="team0001-mobile-menu" class="team0001-mobile-menu" x-show="mobileOpen" x-transition
             @click.outside="closeMenu()" x-cloak>
 
             <nav>
 
                 @foreach ($navigation as $item)
-                    @php
-                        $routeExists = Route::has($item['route']);
+                @php
+                $routeExists = Route::has($item['route']);
 
-                        $href = $routeExists ? route($item['route']) : $item['fallback'];
+                $href = $routeExists ? route($item['route']) : $item['fallback'];
 
-                        $isActive =
-                            $routeExists &&
-                            ($currentRoute === $item['route'] || request()->routeIs($item['route'] . '.*'));
-                    @endphp
+                $isActive =
+                $routeExists &&
+                ($currentRoute === $item['route'] || request()->routeIs($item['route'] . '.*'));
+                @endphp
 
-                    <a href="{{ $href }}" class="{{ $isActive ? 'active' : '' }}" @click="closeMenu()">
-                        <span>{{ $item['label'] }}</span>
+                <a href="{{ $href }}" class="{{ $isActive ? 'active' : '' }}" @click="closeMenu()">
+                    <span>{{ $item['label'] }}</span>
 
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14" />
-                            <path d="m13 6 6 6-6 6" />
-                        </svg>
-                    </a>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                    </svg>
+                </a>
                 @endforeach
 
 
@@ -178,11 +172,11 @@
                 <div class="team0001-mobile-actions">
 
                     <a href="{{ $loginUrl }}" class="team0001-login" @click="closeMenu()">
-                        Login
+                        {{ __('header.login') }}
                     </a>
 
                     <a href="{{ $registerUrl }}" class="team0001-join" @click="closeMenu()">
-                        Join Team
+                        {{ __('header.join_team') }}
                     </a>
 
                 </div>
@@ -196,10 +190,6 @@
 
 
 <style>
-    /* =========================================================
-   TEAM 0001 HEADER
-   ========================================================= */
-
     :root {
         --team-navy: #0d1b2a;
         --team-navy-2: #1b263b;
@@ -210,9 +200,7 @@
     }
 
 
-    /* =========================================================
-   RESET
-   ========================================================= */
+
 
     .team0001-header,
     .team0001-header *,
@@ -222,9 +210,6 @@
     }
 
 
-    /* =========================================================
-   HEADER
-   ========================================================= */
 
     .team0001-header {
         position: fixed;
@@ -254,9 +239,7 @@
     }
 
 
-    /* =========================================================
-   BAR
-   ========================================================= */
+
 
     .team0001-bar {
         position: relative;

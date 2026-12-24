@@ -35,8 +35,8 @@
     {{-- Favicon --}}
     <link
         rel="icon"
-        type="image/jpeg"
-        href="{{ asset('images/0001.jpeg') }}"
+        type="image/png"
+        href="{{ asset('images/logo.png') }}" style="width: 32px; height: 32px; border-radius: 50%;"
     >
 
 
