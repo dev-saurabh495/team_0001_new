@@ -35,7 +35,7 @@ class HomeController extends Controller
                 return $image;
             });
 
-        return view('web.landing', compact(
+        return view('Web.landing', compact(
             'galleryImages',
             'defaultImage'
         ));
