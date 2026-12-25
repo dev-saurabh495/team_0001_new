@@ -1,276 +1,176 @@
 @extends('adminlte::page')
 
-@section('title', 'Dashboard')
+@section('title', 'My Dashboard')
 
 @section('content_header')
-    <div class="d-flex align-items-center justify-content-between">
-        <div>
-            <h1 class="m-0">Dashboard</h1>
-            <small class="text-muted">
-                Welcome back, {{ $user->name }}
-            </small>
-        </div>
 
+@php
+$currentRoute = Route::currentRouteName();
 
-    </div>
+$breadcrumbs = [
+[
+'label' => 'Home',
+'url' => route('dashboard'),
+],
+[
+'label' => 'Dashboard',
+'active' => true,
+],
+];
+@endphp
+
+<x-adminlte-content-header
+    title="My Dashboard"
+    :breadcrumbs="$breadcrumbs" />
+
 @stop
-
 
 @section('content')
 
-    <div class="container-fluid">
+{{-- Dashboard Statistics --}}
+<div class="row">
 
-        {{-- Overview --}}
-        <div class="row">
+    {{-- Community Members --}}
+    <div class="col-lg-4 col-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3>{{ $stats['members'] ?? 0 }}</h3>
+                <p>Community Members</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+    </div>
 
-            <div class="col-md-6">
+    {{-- Events --}}
+    <div class="col-lg-4 col-6">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3>{{ $stats['events'] ?? 0 }}</h3>
+                <p>Total Events</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+        </div>
+    </div>
 
-                <div class="info-box bg-white">
+    {{-- News --}}
+    <div class="col-lg-4 col-6">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>{{ $stats['news'] ?? 0 }}</h3>
+                <p>Published News</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+        </div>
+    </div>
 
-                    <span class="info-box-icon bg-primary">
-                        <i class="fas fa-id-card"></i>
-                    </span>
+</div>
 
-                    <div class="info-box-content">
 
-                        <span class="info-box-text text-muted">
-                            Member ID
-                        </span>
+{{-- Welcome and Profile --}}
+<div class="row">
 
-                        <span class="info-box-number">
-                            {{ $user->member_id ?? 'Pending' }}
-                        </span>
+    {{-- Welcome Card --}}
+    <div class="col-md-8">
 
-                    </div>
-
-                </div>
-
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-handshake mr-2"></i>
+                    Welcome to Team 0001
+                </h3>
             </div>
 
+            <div class="card-body">
 
-            <div class="col-md-6">
+                <h4>Hello, {{ auth()->user()->name }}!</h4>
 
-                <div class="info-box bg-white">
+                <p class="text-muted">
+                    Welcome to Team 0001 community.
+                    Together we build, together we grow.
+                    Stay connected with community members,
+                    participate in events and be a part of our journey.
+                </p>
 
-                    <span class="info-box-icon bg-success">
-                        <i class="fas fa-check"></i>
-                    </span>
+                <hr>
 
-                    <div class="info-box-content">
+                <h5>Our Values</h5>
 
-                        <span class="info-box-text text-muted">
-                            Account
-                        </span>
-
-                        <span class="info-box-number">
-                            Active
-                        </span>
-
-                    </div>
-
-                </div>
+                <span class="badge badge-primary mr-1">Unity</span>
+                <span class="badge badge-success mr-1">Brotherhood</span>
+                <span class="badge badge-info mr-1">Discipline</span>
+                <span class="badge badge-warning mr-1">Respect</span>
+                <span class="badge badge-danger mr-1">Growth</span>
 
             </div>
-
         </div>
 
+    </div>
 
-        <div class="row">
 
-            {{-- Activity --}}
-            <div class="col-lg-8">
+    {{-- Member Profile --}}
+    <div class="col-md-4">
 
-                <div class="card">
+        <div class="card card-primary">
 
-                    <div class="card-header">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-user mr-2"></i>
+                    My Profile
+                </h3>
+            </div>
 
-                        <h3 class="card-title">
-                            <i class="fas fa-bell mr-2 text-primary"></i>
-                            Recent Activity
-                        </h3>
+            <div class="card-body text-center">
 
-                        @if ($unreadNotifications > 0)
-                            <div class="card-tools">
+                <i class="fas fa-user-circle fa-4x text-primary mb-3"></i>
 
-                                <span class="badge badge-warning">
-                                    {{ $unreadNotifications }} unread
-                                </span>
+                <h5>{{ auth()->user()->name }}</h5>
 
-                            </div>
-                        @endif
+                <p class="text-muted mb-3">
+                    {{ auth()->user()->email }}
+                </p>
 
+                <hr>
+
+                <div class="row">
+                    <div class="col-6 text-left">
+                        <strong>Member ID</strong>
                     </div>
 
+                    <div class="col-6 text-right">
+                        {{ auth()->user()->member_id ?? 'Pending' }}
+                    </div>
+                </div>
 
-                    <div class="card-body p-0">
-
-                        @forelse($notifications->take(5) as $notification)
-                            <div class="d-flex align-items-center px-3 py-3 border-bottom">
-
-                                <div class="mr-3">
-
-                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                        style="width:42px;height:42px;">
-
-                                        <i class="fas fa-bell text-primary"></i>
-
-                                    </div>
-
-                                </div>
-
-
-                                <div class="flex-grow-1">
-
-                                    <div class="font-weight-bold">
-
-                                        {{ $notification->data['title'] ?? 'Activity update' }}
-
-                                    </div>
-
-                                    @if (!empty($notification->data['message']))
-                                        <div class="text-muted small">
-                                            {{ $notification->data['message'] }}
-                                        </div>
-                                    @endif
-
-                                    <div class="text-muted small mt-1">
-
-                                        <i class="far fa-clock mr-1"></i>
-
-                                        {{ $notification->created_at->diffForHumans() }}
-
-                                    </div>
-
-                                </div>
-
-
-                                @if (!$notification->read_at)
-                                    <span class="badge badge-primary">
-                                        New
-                                    </span>
-                                @endif
-
-                            </div>
-
-                        @empty
-
-                            <div class="text-center py-5 text-muted">
-
-                                <i class="far fa-bell-slash fa-2x mb-3"></i>
-
-                                <p class="mb-0">
-                                    No recent activity
-                                </p>
-
-                            </div>
-                        @endforelse
-
+                <div class="row mt-3">
+                    <div class="col-6 text-left">
+                        <strong>Role</strong>
                     </div>
 
+                    <div class="col-6 text-right text-capitalize">
+                        {{ str_replace('-', ' ', auth()->user()->getRoleNames()->first() ?? 'member') }}
+                    </div>
                 </div>
 
             </div>
 
-
-            {{-- Profile --}}
-            <div class="col-lg-4">
-
-                <div class="card">
-
-                    <div class="card-header">
-
-                        <h3 class="card-title">
-                            <i class="fas fa-user mr-2 text-primary"></i>
-                            My Profile
-                        </h3>
-
-                    </div>
-
-
-                    <div class="card-body">
-
-                        <div class="text-center mb-4">
-
-                            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center text-white"
-                                style="width:70px;height:70px;font-size:25px;">
-
-                                {{ strtoupper(substr($user->name, 0, 1)) }}
-
-                            </div>
-
-                            <h5 class="mt-3 mb-1">
-                                {{ $user->name }}
-                            </h5>
-
-                            <p class="text-muted small mb-0">
-                                {{ $user->email }}
-                            </p>
-
-                        </div>
-
-
-                        <div class="border-top pt-3">
-
-                            <div class="d-flex justify-content-between mb-3">
-
-                                <span class="text-muted">
-                                    Member ID
-                                </span>
-
-                                <strong>
-                                    {{ $user->member_id ?? 'Pending' }}
-                                </strong>
-
-                            </div>
-
-
-                            <div class="d-flex justify-content-between mb-3">
-
-                                <span class="text-muted">
-                                    Phone
-                                </span>
-
-                                <strong>
-                                    {{ $user->phone ?? 'Not added' }}
-                                </strong>
-
-                            </div>
-
-
-                            <div class="d-flex justify-content-between">
-
-                                <span class="text-muted">
-                                    Joined
-                                </span>
-
-                                <strong>
-                                    {{ $user->created_at?->format('d M Y') }}
-                                </strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-footer">
-
-                        <a href="{{ route('profile.edit') }}" class="btn btn-primary btn-block">
-
-                            <i class="fas fa-user-edit mr-1"></i>
-                            Edit Profile
-
-                        </a>
-
-                    </div>
-
-                </div>
-
+            <div class="card-footer">
+                <a href="{{ route('profile.edit') }}"
+                    class="btn btn-primary btn-block">
+                    <i class="fas fa-user-edit mr-1"></i>
+                    Edit My Profile
+                </a>
             </div>
 
         </div>
 
     </div>
+
+</div>
 
 @stop

@@ -1,48 +1,95 @@
-<section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Update Password') }}
-        </h2>
+<div>
+    <p class="text-muted mb-4">
+        Keep your account secure by using a strong password.
+    </p>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
-        </p>
-    </header>
-
-    <form method="post" action="{{ route('password.update') }}" class="mt-6 space-y-6">
+    <form method="POST" action="{{ route('password.update') }}">
         @csrf
-        @method('put')
+        @method('PUT')
 
-        <div>
-            <x-input-label for="update_password_current_password" :value="__('Current Password')" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" />
-            <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
+        <div class="form-row">
+
+            {{-- Current Password --}}
+            <div class="form-group col-12 col-lg-4">
+                <label for="update_password_current_password">
+                    Current Password
+                </label>
+
+                <input
+                    type="password"
+                    id="update_password_current_password"
+                    name="current_password"
+                    class="form-control @if($errors->updatePassword->has('current_password')) is-invalid @endif"
+                    placeholder="Current password"
+                    autocomplete="current-password"
+                >
+
+                @if($errors->updatePassword->has('current_password'))
+                    <span class="invalid-feedback">
+                        {{ $errors->updatePassword->first('current_password') }}
+                    </span>
+                @endif
+            </div>
+
+            {{-- New Password --}}
+            <div class="form-group col-12 col-lg-4">
+                <label for="update_password_password">
+                    New Password
+                </label>
+
+                <input
+                    type="password"
+                    id="update_password_password"
+                    name="password"
+                    class="form-control @if($errors->updatePassword->has('password')) is-invalid @endif"
+                    placeholder="New password"
+                    autocomplete="new-password"
+                >
+
+                @if($errors->updatePassword->has('password'))
+                    <span class="invalid-feedback">
+                        {{ $errors->updatePassword->first('password') }}
+                    </span>
+                @endif
+            </div>
+
+            {{-- Confirm Password --}}
+            <div class="form-group col-12 col-lg-4">
+                <label for="update_password_password_confirmation">
+                    Confirm New Password
+                </label>
+
+                <input
+                    type="password"
+                    id="update_password_password_confirmation"
+                    name="password_confirmation"
+                    class="form-control @if($errors->updatePassword->has('password_confirmation')) is-invalid @endif"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                >
+
+                @if($errors->updatePassword->has('password_confirmation'))
+                    <span class="invalid-feedback">
+                        {{ $errors->updatePassword->first('password_confirmation') }}
+                    </span>
+                @endif
+            </div>
+
         </div>
 
-        <div>
-            <x-input-label for="update_password_password" :value="__('New Password')" />
-            <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
-        </div>
-
-        <div>
-            <x-input-label for="update_password_password_confirmation" :value="__('Confirm Password')" />
-            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+        <div class="mt-2">
+            <button type="submit" class="btn btn-primary px-4">
+                <i class="fas fa-key mr-1"></i>
+                Update Password
+            </button>
 
             @if (session('status') === 'password-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
-                >{{ __('Saved.') }}</p>
+                <span class="text-success ml-2">
+                    <i class="fas fa-check-circle"></i>
+                    Password updated successfully.
+                </span>
             @endif
         </div>
+
     </form>
-</section>
+</div>

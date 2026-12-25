@@ -5,13 +5,16 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\ContactController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Auth\GoogleController;
 
 // Route::get('/', function () {
 //     return view('landing');
 // });
 
 
-Route::view('/', 'Web.landing')->name('home');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 Route::view('/about', 'Web.pages.about')->name('about');
 Route::view('/header', 'Web.components.header')->name('about');
@@ -70,4 +73,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+
+Route::get('/auth/google', [GoogleController::class, 'redirect'])
+    ->name('google.redirect');
+
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])
+    ->name('google.callback');
 require __DIR__ . '/auth.php';
