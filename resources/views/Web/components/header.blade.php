@@ -149,19 +149,26 @@ $registerUrl = Route::has('register') ? route('register') : '#';
 
 
                 {{-- MOBILE LANGUAGE --}}
+                {{-- MOBILE LANGUAGE --}}
                 <div class="team0001-mobile-language">
 
                     <span>Language</span>
 
                     <div class="team0001-language">
 
-                        <button type="button" @click="language = 'en'" :class="{ 'active': language === 'en' }">
+                        <a href="{{ route('language', ['locale' => 'en']) }}"
+                            class="{{ app()->getLocale() === 'en' ? 'active' : '' }}"
+                            @click="closeMenu()"
+                            @if(app()->getLocale() === 'en') aria-current="page" @endif>
                             EN
-                        </button>
+                        </a>
 
-                        <button type="button" @click="language = 'hi'" :class="{ 'active': language === 'hi' }">
+                        <a href="{{ route('language', ['locale' => 'hi']) }}"
+                            class="{{ app()->getLocale() === 'hi' ? 'active' : '' }}"
+                            @click="closeMenu()"
+                            @if(app()->getLocale() === 'hi') aria-current="page" @endif>
                             हिंदी
-                        </button>
+                        </a>
 
                     </div>
 
@@ -920,6 +927,40 @@ $registerUrl = Route::has('register') ? route('register') : '#';
             animation-duration: .01ms !important;
         }
 
+    }
+
+    /* MOBILE LANGUAGE SWITCHER */
+
+    .team0001-mobile-language .team0001-language {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .team0001-mobile-language .team0001-language a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 45px;
+        height: 34px;
+
+        padding: 0 10px;
+
+        color: #b8c0cc;
+        text-decoration: none;
+
+        border-radius: 999px;
+        background: transparent;
+
+        font-family: Poppins, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .team0001-mobile-language .team0001-language a.active {
+        color: var(--team-gold-light);
+        background: rgba(212, 175, 55, .14);
     }
 </style>
 
