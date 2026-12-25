@@ -20,23 +20,29 @@ class AuthenticatedSessionController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Handle an incoming authentication request.
-     */
+
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
         $request->session()->regenerate();
-        $request->user()->notify(new Team0001ActivityNotification(
+
+        $user = $request->user();
+
+        $user->notify(new Team0001ActivityNotification(
             'New sign-in detected',
             'Your Team 0001 account was just accessed successfully.',
             'security',
             route('profile.edit'),
         ));
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if ($user->hasAnyRole(['super-admin', 'admin', 'editor'])) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return redirect()->route('dashboard');
     }
+
 
     /**
      * Destroy an authenticated session.

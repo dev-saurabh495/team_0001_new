@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -11,6 +13,7 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
+        // Notifications
         $notifications = $user->notifications()
             ->latest()
             ->limit(8)
@@ -18,38 +21,25 @@ class DashboardController extends Controller
 
         $unreadNotifications = $user->unreadNotifications()->count();
 
+        // Dashboard Statistics
         $stats = [
-            [
-                'label' => 'Community members',
-                'value' => number_format($user::query()->count()),
-                'detail' => 'Registered members',
-                'icon' => '◎',
-            ],
-            [
-                'label' => 'Account days',
-                'value' => $user->created_at?->diffInDays(now()) ?? 0,
-                'detail' => 'Since joining Team 0001',
-                'icon' => '◷',
-            ],
-            [
-                'label' => 'Notifications',
-                'value' => number_format($user->notifications()->count()),
-                'detail' => $unreadNotifications . ' unread',
-                'icon' => '◆',
-            ],
-            [
-                'label' => 'Member ID',
-                'value' => $user->member_id ?? 'Pending',
-                'detail' => $user->member_id ? 'Active member ID' : 'Not assigned',
-                'icon' => '#',
-            ],
+            'members' => User::count(),
+            // Update these when Event and News modules are created
+            'events' => 0,
+            'news' => 0,
         ];
+
+        // Additional Member Information
+        $accountDays = $user->created_at
+            ? (int) $user->created_at->diffInDays(now())
+            : 0;
 
         return view('dashboard', compact(
             'user',
+            'stats',
             'notifications',
             'unreadNotifications',
-            'stats'
+            'accountDays'
         ));
     }
 }
