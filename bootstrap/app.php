@@ -17,7 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
+            // Custom admin middleware
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
+
+            // Spatie role middleware
+            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
         ]);
 
         $middleware->web(append: [

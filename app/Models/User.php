@@ -18,6 +18,7 @@ class User extends Authenticatable
         'phone',
         'password',
         'member_id',
+        'google_id',
         'profile_picture',
         'email_otp',
         'otp_expires_at',
@@ -37,19 +38,27 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function adminlte_image()
+    {
+        if ($this->profile_picture) {
+            return asset('storage/' . $this->profile_picture);
+        }
+
+        return asset('images/default-avatar.png');
+    }
 
     protected static function booted(): void
     {
-        static::created(function (User $user) {
+        static::creating(function (User $user) {
             if (empty($user->member_id)) {
-                $user->updateQuietly([
-                    'member_id' => 'T0001-' . str_pad(
-                        $user->id,
-                        6,
-                        '0',
-                        STR_PAD_LEFT
-                    ),
-                ]);
+                $nextId = (int) (User::max('id') ?? 0) + 1;
+
+                $user->member_id = 'T0001-' . str_pad(
+                    (string) $nextId,
+                    6,
+                    '0',
+                    STR_PAD_LEFT
+                );
             }
         });
     }
