@@ -1,9 +1,8 @@
 @extends('Web.layouts.app')
 
-@section('title', 'Together. We Create. We Grow.')
+@section('title', __('home.meta_title'))
 
-@section('meta_description', 'Team 0001 — A youth community built around people, participation, shared experiences and
-growing together.')
+@section('meta_description', __('home.meta_description'))
 
 @section('content')
 
@@ -2011,24 +2010,21 @@ growing together.')
 
                 <div class="team-eyebrow">
                     <span class="team-eyebrow__dot"></span>
-                    Welcome to Team 0001
+                    {{ __('home.hero_eyebrow') }}
                 </div>
 
 
 
                 <h1>
-                    Together.
-                    <span>We Create.</span>
-                    We Grow.
+                    {{ __('home.hero_title_line1') }}
+                    <span>{{ __('home.hero_title_line2') }}</span>
+                    {{ __('home.hero_title_line3') }}
                 </h1>
 
 
 
                 <p class="team-hero__description">
-                    A community built around people, participation and
-                    shared experiences — where ideas become action,
-                    connections become friendships, and everyone gets
-                    a chance to grow.
+                    {{ __('home.hero_description') }}
                 </p>
 
 
@@ -2039,12 +2035,12 @@ growing together.')
 
                     @if (Route::has('register'))
                     <a href="{{ route('register') }}" class="team-btn team-btn--primary">
-                        Join Team
+                        {{ __('home.join_team') }}
                         <span>→</span>
                     </a>
                     @else
                     <a href="#about" class="team-btn team-btn--primary">
-                        Discover Team
+                        {{ __('home.discover_team') }}
                         <span>→</span>
                     </a>
                     @endif
@@ -2052,7 +2048,7 @@ growing together.')
 
 
                     <a href="#activities" class="team-btn team-btn--secondary">
-                        Explore Activities
+                        {{ __('home.explore_activities') }}
                     </a>
 
 
@@ -2125,21 +2121,21 @@ growing together.')
 
                 <div class="team-stat">
                     <strong>01</strong>
-                    <span>One Community</span>
+                    <span>{{ __('home.stat_community') }}</span>
                 </div>
 
 
 
                 <div class="team-stat">
                     <strong>∞</strong>
-                    <span>Ideas & Possibilities</span>
+                    <span>{{ __('home.stat_ideas') }}</span>
                 </div>
 
 
 
                 <div class="team-stat">
                     <strong>100%</strong>
-                    <span>Participation</span>
+                    <span>{{ __('home.stat_participation') }}</span>
                 </div>
 
 
@@ -2175,24 +2171,21 @@ growing together.')
 
 
                 <div class="team-kicker">
-                    Who We Are
+                    {{ __('home.about_kicker') }}
                 </div>
 
 
 
                 <h2>
-                    More than a team.
+                    {{ __('home.about_title_line1') }}
                     <br>
-                    A shared journey.
+                    {{ __('home.about_title_line2') }}
                 </h2>
 
 
 
                 <p>
-                    Team 0001 is about bringing people together and
-                    creating meaningful experiences. Everyone brings
-                    something different — a skill, an idea, an energy,
-                    a perspective.
+                    {{ __('home.about_description') }}
                 </p>
 
 
@@ -2213,16 +2206,13 @@ growing together.')
 
 
                     <h3>
-                        Why Team 0001?
+                        {{ __('home.why_title') }}
                     </h3>
 
 
 
                     <p>
-                        Because the best things rarely happen alone.
-                        We believe in creating an environment where
-                        people can participate, collaborate, discover
-                        their strengths and grow alongside others.
+                        {{ __('home.why_description') }}
                     </p>
 
 
@@ -2250,14 +2240,13 @@ growing together.')
 
 
                         <h3>
-                            Connect
+                            {{ __('home.connect_title') }}
                         </h3>
 
 
 
                         <p>
-                            Meet people, share experiences and build
-                            connections that actually matter.
+                            {{ __('home.connect_description') }}
                         </p>
 
 
@@ -2281,14 +2270,13 @@ growing together.')
 
 
                         <h3>
-                            Grow
+                            {{ __('home.grow_title') }}
                         </h3>
 
 
 
                         <p>
-                            Learn from each other and keep moving
-                            forward, one experience at a time.
+                            {{ __('home.grow_description') }}
                         </p>
 
 
@@ -2332,23 +2320,21 @@ growing together.')
 
 
                 <div class="team-kicker">
-                    What We Do
+                    {{ __('home.activities_kicker') }}
                 </div>
 
 
 
                 <h2>
-                    Ideas become
+                    {{ __('home.activities_title_line1') }}
                     <br>
-                    experiences.
+                    {{ __('home.activities_title_line2') }}
                 </h2>
 
 
 
                 <p>
-                    From creative projects to community events,
-                    Team 0001 creates opportunities for people
-                    to participate and contribute.
+                    {{ __('home.activities_description') }}
                 </p>
 
 
@@ -2381,14 +2367,13 @@ growing together.')
 
 
                     <h3>
-                        Creative Projects
+                        {{ __('home.creative_title') }}
                     </h3>
 
 
 
                     <p>
-                        Turn ideas into something real through
-                        collaboration, creativity and shared effort.
+                        {{ __('home.creative_description') }}
                     </p>
 
 
@@ -2417,14 +2402,13 @@ growing together.')
 
 
                     <h3>
-                        Community Events
+                        {{ __('home.community_events_title') }}
                     </h3>
 
 
 
                     <p>
-                        Meet, participate, celebrate and create
-                        experiences that bring the community closer.
+                        {{ __('home.community_events_description') }}
                     </p>
 
 
@@ -2453,14 +2437,13 @@ growing together.')
 
 
                     <h3>
-                        Learn & Grow
+                        {{ __('home.learn_title') }}
                     </h3>
 
 
 
                     <p>
-                        Discover new skills, exchange knowledge and
-                        grow together with people around you.
+                        {{ __('home.learn_description') }}
                     </p>
 
 
@@ -2500,35 +2483,33 @@ growing together.')
 
 
                 <div class="team-kicker">
-                    Be Part Of It
+                    {{ __('home.events_kicker') }}
                 </div>
 
 
 
                 <h2>
-                    Something exciting
+                    {{ __('home.events_title_line1') }}
                     <br>
-                    is always happening.
+                    {{ __('home.events_title_line2') }}
                 </h2>
 
 
 
                 <p>
-                    Discover upcoming activities, meetups and
-                    community experiences. There is always a place
-                    for another idea, another person and another story.
+                    {{ __('home.events_description') }}
                 </p>
 
 
 
                 @if (Route::has('events'))
                 <a href="{{ route('events') }}" class="team-btn team-btn--primary">
-                    View Events
+                    {{ __('home.view_events') }}
                     <span>→</span>
                 </a>
                 @else
                 <a href="#activities" class="team-btn team-btn--primary">
-                    Explore Team
+                    {{ __('home.explore_team') }}
                     <span>→</span>
                 </a>
                 @endif
@@ -2566,22 +2547,21 @@ growing together.')
 
 
                 <div class="team-kicker">
-                    Our Moments
+                    {{ __('home.gallery_kicker') }}
                 </div>
 
 
 
                 <h2>
-                    People.
+                    {{ __('home.gallery_title_line1') }}
                     <br>
-                    Moments. Memories.
+                    {{ __('home.gallery_title_line2') }}
                 </h2>
 
 
 
                 <p>
-                    Every gathering becomes a story. Every story
-                    becomes part of what makes Team 0001 special.
+                    {{ __('home.gallery_description') }}
                 </p>
 
 
@@ -2590,33 +2570,31 @@ growing together.')
 
 
 
+
             <div class="team-gallery">
 
+                @foreach ($galleryImages as $index => $image)
 
+                <div
+                    class="team-gallery__item"
+                    data-number="{{ $index === 0 ? 'TEAM 0001' : str_pad((string) $index, 2, '0', STR_PAD_LEFT) }}">
 
-                <div class="team-gallery__item" data-number="TEAM 0001">
+                    <img
+                        src="{{ $image?->image_url ?? $defaultImage }}"
+                        alt="{{ $image?->alt_text ?? 'Team 0001 Gallery' }}"
+                        loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
+                        onerror="this.onerror=null; this.src='{{ $defaultImage }}';">
+
+                    @if ($index === 0)
                     <div class="team-gallery__center"></div>
+                    @endif
+
                 </div>
 
-
-
-                <div class="team-gallery__item" data-number="01"></div>
-
-
-
-                <div class="team-gallery__item" data-number="02"></div>
-
-
-
-                <div class="team-gallery__item" data-number="03"></div>
-
-
-
-                <div class="team-gallery__item" data-number="04"></div>
-
-
+                @endforeach
 
             </div>
+
 
 
 
@@ -2649,15 +2627,13 @@ growing together.')
 
 
             <h2>
-                Different people.
-                One team.
-                Endless possibilities.
+                {{ __('home.final_title') }}
             </h2>
 
 
 
             <p>
-                TEAM 0001 — TOGETHER WE CREATE. WE GROW.
+                {{ __('home.final_tagline') }}
             </p>
 
 

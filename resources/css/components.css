@@ -351,9 +351,9 @@
 }
 
 @media (max-width: 680px) {
-    .team0001-footer {
-        margin-top: 55px;
-    }
+    /* .team0001-footer {
+        margin-top: 0px !important;
+    } */
 
     .team0001-footer__container {
         width: min(100% - 30px, 560px);
