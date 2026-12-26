@@ -96,6 +96,17 @@ $registerUrl = Route::has('register') ? route('register') : '#';
 
                 </div>
 
+                @auth
+
+                <a href="{{ route('dashboard') }}"
+                    class="team0001-login"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Dashboard
+                </a>
+
+                @else
+
                 <a href="{{ $loginUrl }}" class="team0001-login">
                     {{ __('header.login') }}
                 </a>
@@ -103,6 +114,8 @@ $registerUrl = Route::has('register') ? route('register') : '#';
                 <a href="{{ $registerUrl }}" class="team0001-join">
                     {{ __('header.join_team') }}
                 </a>
+
+                @endauth
 
             </div>
 
