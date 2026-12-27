@@ -7,12 +7,16 @@ use App\Notifications\Team0001ActivityNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-
+    /**
+     * Display the user's profile.
+     */
     public function edit(Request $request): View
     {
         return view('profile.edit', [
@@ -25,21 +29,63 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->fill($request->validated());
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
-        $request->user()->notify(new Team0001ActivityNotification(
+        $user->save();
+
+        $user->notify(new Team0001ActivityNotification(
             'Profile updated',
             'Your Team 0001 profile details were saved successfully.',
             'profile',
             route('profile.edit'),
         ));
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit')
+            ->with('status', 'profile-updated');
+    }
+
+    /**
+     * Display the change password page.
+     */
+    public function changePassword(): View
+    {
+        return view('profile.change-password');
+    }
+
+    /**
+     * Update the user's password.
+     */
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => [
+                'required',
+                'confirmed',
+                Password::defaults(),
+            ],
+        ]);
+
+        $user = $request->user();
+
+        $user->password = Hash::make($validated['password']);
+        $user->save();
+
+        $user->notify(new Team0001ActivityNotification(
+            'Password changed',
+            'Your Team 0001 account password was changed successfully.',
+            'security',
+            route('profile.password'),
+        ));
+
+        return Redirect::route('profile.password')
+            ->with('status', 'password-updated');
     }
 
     /**

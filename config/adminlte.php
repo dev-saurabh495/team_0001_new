@@ -97,7 +97,7 @@ return [
         ],
     ],
 
-   
+
 
     'preloader' => [
         'enabled' => true,
@@ -134,7 +134,7 @@ return [
     'password_email_url' => 'password/email',
     'profile_url' => false,
 
-    
+
 
     'assets' => [
 
@@ -345,8 +345,21 @@ return [
     'rtl' => [
         'enabled' => null,
         'locales' => [
-            'ar', 'arc', 'ckb', 'dv', 'fa', 'ha', 'he', 'khw', 'ks', 'ps',
-            'sd', 'ug', 'ur', 'uz-AF', 'yi',
+            'ar',
+            'arc',
+            'ckb',
+            'dv',
+            'fa',
+            'ha',
+            'he',
+            'khw',
+            'ks',
+            'ps',
+            'sd',
+            'ug',
+            'ur',
+            'uz-AF',
+            'yi',
         ],
     ],
 
@@ -665,7 +678,9 @@ return [
     |
     */
 
+
     'menu' => [
+
         // Navbar items:
         [
             'type' => 'navbar-search',
@@ -686,84 +701,125 @@ return [
             'type' => 'sidebar-menu-search',
             'text' => 'search',
         ],
+
+        // Dashboard:
         [
-            'text' => 'blog',
-            'url' => 'admin/blog',
-            'can' => 'manage-blog',
+            'text' => 'Dashboard',
+            'route' => 'home',
+            'icon' => 'bi bi-speedometer2',
         ],
+
+        // COMMUNITY MANAGEMENT:
+        ['header' => 'COMMUNITY MANAGEMENT'],
+
         [
-            'text' => 'pages',
-            'url' => 'admin/pages',
-            'icon' => 'bi bi-file-earmark',
-            'label' => 4,
-            'label_color' => 'success',
-        ],
-        ['header' => 'account_settings'],
-        [
-            'text' => 'profile',
-            'url' => 'admin/settings',
-            'icon' => 'bi bi-person',
-        ],
-        [
-            'text' => 'change_password',
-            'url' => 'admin/settings',
-            'icon' => 'bi bi-lock',
-        ],
-        [
-            'text' => 'multilevel',
-            'icon' => 'bi bi-share',
+            'text' => 'Members',
+            'icon' => 'bi bi-people',
             'submenu' => [
                 [
-                    'text' => 'level_one',
-                    'url' => '#',
+                    'text' => 'All Members',
+                    'url' => 'admin/members',
+                    'icon' => 'bi bi-circle',
                 ],
                 [
-                    'text' => 'level_one',
-                    'url' => '#',
-                    'submenu' => [
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                        ],
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                            'submenu' => [
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                            ],
-                        ],
-                    ],
+                    'text' => 'Member Requests',
+                    'url' => 'admin/member-requests',
+                    'icon' => 'bi bi-circle',
                 ],
                 [
-                    'text' => 'level_one',
-                    'url' => '#',
+                    'text' => 'Member Categories',
+                    'url' => 'admin/member-categories',
+                    'icon' => 'bi bi-circle',
                 ],
             ],
         ],
-        ['header' => 'labels'],
+
+        // CONTENT MANAGEMENT:
+        ['header' => 'CONTENT MANAGEMENT'],
+
         [
-            'text' => 'important',
+            'text' => 'Content',
+            'icon' => 'bi bi-folder',
+            'submenu' => [
+                [
+                    'text' => 'News',
+                    'url' => 'admin/news',
+                    'icon' => 'bi bi-circle',
+                ],
+                [
+                    'text' => 'Events',
+                    'url' => 'admin/events',
+                    'icon' => 'bi bi-circle',
+                ],
+                [
+                    'text' => 'Activities',
+                    'url' => 'admin/activities',
+                    'icon' => 'bi bi-circle',
+                ],
+                [
+                    'text' => 'Gallery',
+                    'url' => 'admin/gallery',
+                    'icon' => 'bi bi-circle',
+                ],
+                [
+                    'text' => 'Pages',
+                    'url' => 'admin/pages',
+                    'icon' => 'bi bi-circle',
+                ],
+            ],
+        ],
+
+        // COMMUNICATION:
+        ['header' => 'COMMUNICATION'],
+
+        [
+            'text' => 'Messages',
+            'icon' => 'bi bi-chat-dots',
+            'url' => 'admin/messages',
+        ],
+
+        // ADMINISTRATION:
+        ['header' => 'ADMINISTRATION'],
+
+        [
+            'text' => 'Account Settings',
+            'icon' => 'bi bi-person-gear',
+            'submenu' => [
+                [
+                    'text' => 'My Profile',
+                    'route' => 'profile.edit',
+                    'icon' => 'bi bi-person',
+                ],
+                [
+                    'text' => 'Change Password',
+                    'url' => 'admin/change-password',
+                    'icon' => 'bi bi-lock',
+                ],
+                [
+                    'text' => 'Settings',
+                    'url' => 'admin/settings',
+                    'icon' => 'bi bi-gear',
+                ],
+            ],
+        ],
+
+        // SYSTEM:
+        ['header' => 'SYSTEM'],
+
+        [
+            'text' => 'Important',
+            'icon' => 'bi bi-exclamation-circle',
             'icon_color' => 'danger',
             'url' => '#',
         ],
         [
-            'text' => 'warning',
-            'icon_color' => 'warning',
-            'url' => '#',
-        ],
-        [
-            'text' => 'information',
+            'text' => 'Information',
+            'icon' => 'bi bi-info-circle',
             'icon_color' => 'info',
             'url' => '#',
         ],
     ],
+
 
     /*
     |--------------------------------------------------------------------------
