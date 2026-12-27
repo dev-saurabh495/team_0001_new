@@ -707,6 +707,7 @@ return [
             'text' => 'Dashboard',
             'route' => 'home',
             'icon' => 'bi bi-speedometer2',
+            'url' => 'dashboard',
         ],
 
         // COMMUNITY MANAGEMENT:
