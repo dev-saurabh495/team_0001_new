@@ -21,6 +21,10 @@
 |
 */
 
+
+
+
+
 return [
 
     /*
@@ -702,12 +706,17 @@ return [
             'text' => 'search',
         ],
 
-        // Dashboard:
         [
             'text' => 'Dashboard',
             'route' => 'home',
             'icon' => 'bi bi-speedometer2',
-            'url' => 'dashboard',
+            'url' => function () {
+                if (auth()->check() && auth()->user()->hasRole('admin')) {
+                    return '/admin/dashboard';
+                }
+
+                return '/dashboard';
+            },
         ],
 
         // COMMUNITY MANAGEMENT:
