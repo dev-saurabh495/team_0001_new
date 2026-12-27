@@ -2,18 +2,36 @@
 
 return [
 
+    // Main Navigation
     'main_navigation' => 'MAIN NAVIGATION',
-    'blog' => 'Blog',
+    'dashboard' => 'Dashboard',
+    'users' => 'Users',
+    'roles' => 'Roles & Permissions',
+
+    // Content Management
+    'content_management' => 'CONTENT MANAGEMENT',
+    'blog' => 'Blog Management',
+    'posts' => 'Posts',
+    'categories' => 'Categories',
     'pages' => 'Pages',
-    'account_settings' => 'ACCOUNT SETTINGS',
-    'profile' => 'Profile',
+    'media' => 'Media Library',
+
+    // Administration
+    'administration' => 'ADMINISTRATION',
+    'settings' => 'General Settings',
+    'profile' => 'My Profile',
     'change_password' => 'Change Password',
-    'multilevel' => 'Multi Level',
-    'level_one' => 'Level 1',
-    'level_two' => 'Level 2',
-    'level_three' => 'Level 3',
+
+    // System Management
+    'system_management' => 'SYSTEM MANAGEMENT',
+    'activity_logs' => 'Activity Logs',
+    'notifications' => 'Notifications',
+    'backup' => 'Backup & Restore',
+
+    // Menu Labels
     'labels' => 'LABELS',
     'important' => 'Important',
     'warning' => 'Warning',
     'information' => 'Information',
+
 ];
