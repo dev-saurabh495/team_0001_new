@@ -2532,11 +2532,7 @@
      GALLERY
 ====================================================== --}}
 
-
-
     <section id="gallery" class="team-section">
-
-
 
         <div class="team-container">
 
@@ -2558,18 +2554,10 @@
                     {{ __('home.gallery_title_line2') }}
                 </h2>
 
-
-
                 <p>
                     {{ __('home.gallery_description') }}
                 </p>
-
-
-
             </div>
-
-
-
 
             <div class="team-gallery">
 
