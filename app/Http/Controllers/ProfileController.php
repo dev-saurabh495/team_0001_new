@@ -84,6 +84,11 @@ class ProfileController extends Controller
             route('profile.password'),
         ));
 
+        $request->validateWithBag('updatePassword', [
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'confirmed', Password::defaults()],
+        ]);
+
         return Redirect::route('profile.password')
             ->with('status', 'password-updated');
     }

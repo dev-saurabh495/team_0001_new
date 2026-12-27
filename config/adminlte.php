@@ -792,7 +792,7 @@ return [
                 ],
                 [
                     'text' => 'Change Password',
-                    'url' => 'admin/change-password',
+                    'url' => 'change-password',
                     'icon' => 'bi bi-lock',
                 ],
                 [
