@@ -25,7 +25,8 @@
 
 .team0001-contact-container {
     width: min(1180px, calc(100% - 40px));
-    margin-inline: auto;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 
