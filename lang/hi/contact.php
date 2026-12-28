@@ -41,11 +41,11 @@ return [
 
     'email' => 'ईमेल पता',
 
-    'email_placeholder' => 'you@example.com',
+    'email_placeholder' => 'अपना ईमेल पता दर्ज करें',
 
     'phone' => 'फोन नंबर',
 
-    'phone_placeholder' => '+91 XXXXX XXXXX',
+    'phone_placeholder' => 'अपना फोन नंबर दर्ज करें',
 
     'subject' => 'विषय',
 

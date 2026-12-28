@@ -42,11 +42,11 @@ return [
 
     'email' => 'Email Address',
 
-    'email_placeholder' => 'you@example.com',
+    'email_placeholder' => 'Enter your email address',
 
     'phone' => 'Phone Number',
 
-    'phone_placeholder' => '+91 XXXXX XXXXX',
+    'phone_placeholder' => 'Enter your phone number',
 
     'subject' => 'Subject',
 
@@ -67,6 +67,12 @@ return [
         'support' => 'Technical Support',
 
         'other' => 'Other',
+    ],
+
+    'contact' => [
+        'breadcrumb' => [
+            'title' => 'Contact Us',
+        ],
     ],
 
     'message' => 'Message',

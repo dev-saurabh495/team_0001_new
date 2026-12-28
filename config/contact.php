@@ -14,7 +14,7 @@ return [
 
     'address' => env(
         'TEAM0001_CONTACT_ADDRESS',
-        'India'
+        'Shravasti , Uttar Pradesh, India'
     ),
 
     'instagram' => env(
