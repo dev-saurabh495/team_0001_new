@@ -155,6 +155,12 @@ Route::prefix('admin')
 
         Route::get('/messages/data', [ContactMessageController::class, 'data'])
             ->name('messages.data');
+
+
+        Route::patch('/messages/{message}/status', [
+            ContactMessageController::class,
+            'updateStatus'
+        ])->name('messages.status');
     });
 
 

@@ -144,7 +144,7 @@
                 {{-- SOCIAL LINKS --}}
                 @if (!empty($socialLinks))
 
-                <div class="team0001-contact-social">
+                <!-- <div class="team0001-contact-social">
 
                     <span>{{ __('contact.follow_us') }}</span>
 
@@ -176,7 +176,7 @@
 
                     </div>
 
-                </div>
+                </div> -->
 
                 @endif
 
