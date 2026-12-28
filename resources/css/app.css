@@ -3,6 +3,7 @@
 @plugin "@tailwindcss/forms";
 
 @import "./pages/home.css";
+@import "./pages/landing.css";
 @import "./pages/about.css";
 @import "./pages/events.css";
 @import "./pages/gallery.css";
@@ -13,9 +14,8 @@
 @import "./pages/privacy.css";
 @import "./pages/about.css";
 @import "./components.css"; 
-/* =========================================
-   DARK MODE
-========================================= */
+
+
 
 @custom-variant dark (&:where(.dark, .dark *));
 
