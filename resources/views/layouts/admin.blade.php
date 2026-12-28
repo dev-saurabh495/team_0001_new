@@ -76,131 +76,131 @@
                 </div>
 
                 @if (auth()->user()->can('manage-news') || auth()->user()->can('manage-events') || auth()->user()->can('manage-gallery'))
-                    <div>
-                        <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
-                            Content
-                        </p>
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
+                        Content
+                    </p>
 
-                        <div class="space-y-1">
+                    <div class="space-y-1">
 
-                            @can('manage-news')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    News
-                                </a>
-                            @endcan
+                        @can('manage-news')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            News
+                        </a>
+                        @endcan
 
-                            @can('manage-events')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Events
-                                </a>
-                            @endcan
+                        @can('manage-events')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Events
+                        </a>
+                        @endcan
 
-                            @can('manage-gallery')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Gallery
-                                </a>
-                            @endcan
+                        @can('manage-gallery')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Gallery
+                        </a>
+                        @endcan
 
-                        </div>
                     </div>
+                </div>
                 @endif
 
                 @if (auth()->user()->can('manage-members'))
-                    <div>
-                        <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
-                            Community
-                        </p>
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
+                        Community
+                    </p>
 
-                        <div class="space-y-1">
+                    <div class="space-y-1">
 
-                            @can('manage-members')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Members
-                                </a>
-                            @endcan
+                        @can('manage-members')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Members
+                        </a>
+                        @endcan
 
-                        </div>
                     </div>
+                </div>
                 @endif
 
                 @if (auth()->user()->can('manage-messages'))
-                    <div>
-                        <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
-                            Communication
-                        </p>
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
+                        Communication
+                    </p>
 
-                        <div class="space-y-1">
+                    <div class="space-y-1">
 
-                            @can('manage-messages')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Messages
-                                </a>
-                            @endcan
+                        @can('manage-messages')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Messages
+                        </a>
+                        @endcan
 
-                        </div>
                     </div>
+                </div>
                 @endif
 
                 @if (auth()->user()->can('manage-users') || auth()->user()->can('manage-roles'))
-                    <div>
-                        <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
-                            Access Control
-                        </p>
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
+                        Access Control
+                    </p>
 
-                        <div class="space-y-1">
+                    <div class="space-y-1">
 
-                            @can('manage-users')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Users
-                                </a>
-                            @endcan
+                        @can('manage-users')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Users
+                        </a>
+                        @endcan
 
-                            @can('manage-roles')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Roles
-                                </a>
-                            @endcan
+                        @can('manage-roles')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Roles
+                        </a>
+                        @endcan
 
-                            @role('super-admin')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Permissions
-                                </a>
-                            @endrole
+                        @role('super-admin')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Permissions
+                        </a>
+                        @endrole
 
-                        </div>
                     </div>
+                </div>
                 @endif
 
                 @role('super-admin')
-                    <div>
-                        <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
-                            System
-                        </p>
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-slate-400">
+                        System
+                    </p>
 
-                        <div class="space-y-1">
+                    <div class="space-y-1">
 
-                            @can('manage-settings')
-                                <a href="#"
-                                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                    Settings
-                                </a>
-                            @endcan
+                        @can('manage-settings')
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Settings
+                        </a>
+                        @endcan
 
-                            <a href="#"
-                                class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
-                                Activity Logs
-                            </a>
+                        <a href="#"
+                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-200 transition hover:bg-white/5 hover:text-white">
+                            Activity Logs
+                        </a>
 
-                        </div>
                     </div>
+                </div>
                 @endrole
 
             </nav>

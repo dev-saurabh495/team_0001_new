@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\DashboardController as UserDashboardController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ContactMessageController;
 
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
@@ -141,6 +142,19 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::post('/notifications/read-all', [AdminDashboardController::class, 'markAllNotificationsAsRead'])
             ->name('notifications.readAll');
+    });
+
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth'])
+    ->group(function () {
+
+        Route::get('/messages', [ContactMessageController::class, 'index'])
+            ->name('messages.index');
+
+        Route::get('/messages/data', [ContactMessageController::class, 'data'])
+            ->name('messages.data');
     });
 
 
