@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -13,6 +12,9 @@ class ContactMessage extends Model
         'subject',
         'message',
         'status',
-        'admin_note',
+    ];
+
+    protected $attributes = [
+        'status' => 'unread',
     ];
 }
