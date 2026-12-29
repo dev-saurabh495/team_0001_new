@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\DashboardController as UserDashboardController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ContactMessageController;
+use Laravel\Socialite\Facades\Socialite;
 
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
@@ -175,6 +176,11 @@ Route::get('/auth/google', [GoogleController::class, 'redirect'])
 
 Route::get('/auth/google/callback', [GoogleController::class, 'callback'])
     ->name('google.callback');
+
+Route::get('/test-google-oauth', function () {
+
+    return Socialite::driver('google')->redirect();
+});
 
 
 require __DIR__ . '/auth.php';

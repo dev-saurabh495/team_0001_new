@@ -710,13 +710,7 @@ return [
             'text' => 'Dashboard',
             'route' => 'home',
             'icon' => 'bi bi-speedometer2',
-            'url' => function () {
-                if (auth()->check() && auth()->user()->hasRole('admin')) {
-                    return '/admin/dashboard';
-                }
-
-                return '/dashboard';
-            },
+            'url' => 'dashboard'
         ],
 
         // COMMUNITY MANAGEMENT:
