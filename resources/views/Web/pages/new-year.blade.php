@@ -283,6 +283,15 @@
    TEAM 0001 NEW YEAR PAGE
 ========================================= */
 
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+    #previewMessage {
+        font-family: 'Dancing Script', cursive;
+        font-style: normal;
+        font-weight: 600;
+    }
+
+
     .team0001-newyear-page {
         --ny-navy: #0d1b2a;
         --ny-navy-light: #1b263b;
