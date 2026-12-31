@@ -306,32 +306,271 @@
     /* =========================================
    HERO
 ========================================= */
-
+    /* TEAM 0001 BRAND LOGO */
     .wish-brand {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 9px;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 110px;
+
+        gap: 8px;
+        flex: 0 0 auto;
+
+        position: relative;
+        z-index: 5;
+        overflow: visible !important;
     }
 
     .wish-brand-logo {
-        width: 85px;
-        height: 85px;
-        object-fit: cover;
-        border-radius: 50%;
+        display: block !important;
 
+        width: 75px !important;
+        height: 75px !important;
+        min-width: 75px;
+        min-height: 75px;
+        max-width: none !important;
+
+        flex: 0 0 75px;
+
+        object-fit: cover;
+        object-position: center;
+
+        border-radius: 50%;
         border: 2px solid #d4af37;
 
         box-shadow:
-            0 0 15px rgba(212, 175, 55, .25),
-            0 0 30px rgba(212, 175, 55, .12);
+            0 0 12px rgba(212, 175, 55, .35),
+            0 0 25px rgba(212, 175, 55, .18);
     }
 
     .wish-brand strong {
+        display: block;
         color: #e6c65c;
         font-family: 'Cinzel', serif;
         font-size: 13px;
+        font-weight: 700;
         letter-spacing: 2px;
+        text-align: center;
+    }
+
+    /* MOBILE */
+    @media screen and (max-width: 576px) {
+
+        .wish-brand {
+            min-height: 95px;
+            gap: 6px;
+            overflow: visible !important;
+        }
+
+        .wish-brand-logo {
+            width: 65px !important;
+            height: 65px !important;
+            min-width: 65px;
+            min-height: 65px;
+            flex-basis: 65px;
+        }
+
+        .wish-brand strong {
+            font-size: 11px;
+            letter-spacing: 1.8px;
+        }
+    }
+
+    /* ==========================================
+   TEAM 0001 — MOBILE WISH CARD FIX
+   ========================================== */
+
+    @media screen and (max-width: 576px) {
+
+        /* Card ki fixed height aur clipping remove */
+        .team0001-newyear-page .wish-card {
+            width: 100%;
+            max-width: 100%;
+
+            height: auto !important;
+            min-height: 650px;
+            aspect-ratio: auto !important;
+
+            display: block !important;
+
+            overflow: visible !important;
+
+            padding: 25px 15px 30px;
+            border-radius: 13px;
+        }
+
+        /* Card content */
+        .team0001-newyear-page .wish-card-inner {
+            position: relative;
+            z-index: 3;
+
+            width: 100%;
+            height: auto;
+            overflow: visible;
+
+            text-align: center;
+        }
+
+        /* Logo container */
+        .team0001-newyear-page .wish-brand {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            width: 100%;
+            height: auto;
+            min-height: unset;
+
+            gap: 7px;
+            margin: 0 auto 18px;
+
+            overflow: visible !important;
+            flex-shrink: 0;
+        }
+
+        /* Actual logo */
+        .team0001-newyear-page .wish-brand-logo {
+            display: block !important;
+
+            width: 68px !important;
+            height: 68px !important;
+
+            min-width: 68px !important;
+            min-height: 68px !important;
+
+            max-width: 68px !important;
+            max-height: 68px !important;
+
+            flex: 0 0 68px !important;
+
+            object-fit: contain !important;
+            object-position: center;
+
+            border-radius: 50%;
+            border: 2px solid #d4af37;
+
+            margin: 0 auto;
+
+            box-shadow:
+                0 0 12px rgba(212, 175, 55, .35),
+                0 0 25px rgba(212, 175, 55, .15);
+        }
+
+        .team0001-newyear-page .wish-brand strong {
+            display: block;
+
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+
+            color: #e6c65c;
+            text-align: center;
+        }
+
+        /* Card heading */
+        .team0001-newyear-page .wish-card-small {
+            margin-top: 12px;
+            font-size: 8px;
+            line-height: 1.7;
+            letter-spacing: 1.5px;
+        }
+
+        .team0001-newyear-page .wish-card-title {
+            margin-top: 12px;
+            font-size: 27px;
+            line-height: 1.3;
+        }
+
+        .team0001-newyear-page .wish-card-title span {
+            font-size: 34px;
+        }
+
+        .team0001-newyear-page .wish-card-year {
+            font-size: 55px;
+            line-height: 1.15;
+        }
+
+        .team0001-newyear-page .wish-card-line {
+            margin: 12px auto;
+        }
+
+        /* Message */
+        .team0001-newyear-page .wish-card-inner>p {
+            width: 100%;
+            max-width: 100%;
+
+            margin: 14px auto;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            line-height: 1.8;
+            letter-spacing: .2px;
+
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        /* Sender name */
+        .team0001-newyear-page .wish-card-signature {
+            margin-top: 18px;
+            line-height: 1.7;
+        }
+
+        .team0001-newyear-page .wish-card-signature strong {
+            font-size: 19px;
+            overflow-wrap: anywhere;
+        }
+
+        .team0001-newyear-page .wish-card-footer {
+            margin-top: 22px;
+            line-height: 1.8;
+            font-size: 8px;
+        }
+
+        .team0001-newyear-page .wish-card-number {
+            margin-top: 12px;
+            font-size: 8px;
+        }
+
+        /* Decorative elements */
+        .team0001-newyear-page .wish-card-decoration {
+            z-index: 1;
+            pointer-events: none;
+        }
+    }
+
+    /* Extra small phones */
+    @media screen and (max-width: 360px) {
+
+        .team0001-newyear-page .wish-card {
+            padding: 22px 12px 25px;
+            min-height: 630px;
+        }
+
+        .team0001-newyear-page .wish-brand-logo {
+            width: 62px !important;
+            height: 62px !important;
+            min-width: 62px !important;
+            min-height: 62px !important;
+            max-width: 62px !important;
+            max-height: 62px !important;
+            flex-basis: 62px !important;
+        }
+
+        .team0001-newyear-page .wish-card-year {
+            font-size: 48px;
+        }
+
+        .team0001-newyear-page .wish-card-inner>p {
+            font-size: 10px;
+        }
     }
 
     .newyear-hero {
@@ -1301,8 +1540,12 @@
             max-width: 600px;
         }
 
+        .wish-editor {
+            order: 1;
+        }
+
         .wish-preview-area {
-            order: -1;
+            order: 2;
         }
 
         .wish-card {
