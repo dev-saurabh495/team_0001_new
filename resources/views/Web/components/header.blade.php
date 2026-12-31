@@ -21,6 +21,11 @@ $navigation = [
 'fallback' => '#events',
 ],
 [
+    'label' => 'New Year',
+    'route' => 'new-year',
+    'fallback' => '#new-year',
+],
+[
 'label' => 'Gallery',
 'route' => 'gallery',
 'fallback' => '#gallery',

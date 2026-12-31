@@ -36,6 +36,9 @@ Route::view('/activities', 'Web.pages.activities')
 Route::view('/events', 'Web.pages.events')
     ->name('events');
 
+Route::view('/new-year', 'Web.pages.new-year')
+    ->name('new-year');
+
 Route::view('/gallery', 'Web.pages.gallery')
     ->name('gallery');
 
